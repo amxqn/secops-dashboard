@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecOps Command Center — amxqn</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: #131a2a;
+      --border: #23304a;
+      --text: #e6edf7;
+      --muted: #8fa3bf;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+    }
+    header {
+      padding: 18px 28px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(19, 26, 42, 0.9); position: sticky; top: 0; backdrop-filter: blur(8px);
+    }
+    header h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.4px; }
+    header span { color: var(--accent); }
+    .tabs { display: flex; gap: 8px; padding: 18px 28px 0; flex-wrap: wrap; }
+    .tab {
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .tab.active { color: var(--text); border-color: var(--accent); background: #182338; }
+    main { max-width: 1060px; margin: 0 auto; padding: 20px 28px 40px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px; margin-bottom: 18px;
+    }
+    .hidden { display: none; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    input, textarea {
+      width: 100%; background: #0d1320; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+    }
+    textarea { min-height: 160px; resize: vertical; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-top: 12px; }
+    button.primary {
+      background: var(--accent); color: #06101c; border: none; border-radius: 8px;
+      padding: 10px 16px; font-weight: 700; cursor: pointer;
+    }
+    button.secondary {
+      background: #1b263b; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer;
+    }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 16px; }
+    .kpi { background: #0d1320; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .kpi .num { font-size: 1.5rem; font-weight: 800; margin-top: 4px; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700;
+    }
+    .badge.HIGH, .badge.RISKY, .badge.Weak { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .badge.MEDIUM, .badge.Moderate { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .badge.OK, .badge.Strong, .badge.Very { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
+    .bar-bg { width: 100%; height: 10px; background: #0d1320; border-radius: 999px; overflow: hidden; margin: 10px 0; }
+    .bar-fill { height: 100%; transition: width 0.25s ease; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛡️ <span>SecOps</span> Command Center</h1>
+    <div class="muted">amxqn · Local Security Dashboard</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="logs">Log Threat Analyzer</button>
+    <button class="tab" data-tab="password">Password Auditor</button>
+    <button class="tab" data-tab="scanner">Port Scanner</button>
+    <button class="tab" data-tab="fim">File Integrity Monitor</button>
+  </div>
+
+  <main>
+    <!-- LOG ANALYZER -->
+    <section id="tab-logs" class="card">
+      <h2>SSH / Auth Log Threat Analyzer</h2>
+      <label for="logInput">Paste auth logs below (or load the included sample attack log)</label>
+      <textarea id="logInput" placeholder="Paste SSH auth.log lines here..."></textarea>
+      <div class="row">
+        <div style="width:160px">
+          <label for="threshold">Alert Threshold</label>
+          <input id="threshold" type="number" min="1" value="5" />
+        </div>
+        <button class="secondary" onclick="loadSampleLog()">Load Sample Log</button>
+        <button class="primary" onclick="runLogAnalysis()">Analyze Threats</button>
+      </div>
+      <div id="logResult"></div>
+    </section>
+
+    <!-- PASSWORD AUDITOR -->
+    <section id="tab-password" class="card hidden">
+      <h2>Password Strength Auditor</h2>
+      <label for="pwdInput">Enter a password to evaluate</label>
+      <input id="pwdInput" type="text" placeholder="Type or generate a password..." />
+      <div class="row">
+        <button class="primary" onclick="runPasswordAudit()">Audit Password</button>
+        <button class="secondary" onclick="generatePassword()">Generate Secure Password</button>
+      </div>
+      <div id="pwdResult"></div>
+    </section>
+
+    <!-- PORT SCANNER -->
+    <section id="tab-scanner" class="card hidden">
+      <h2>Port Scanner (Authorized Targets Only)</h2>
+      <div class="row">
+        <div style="flex:1; min-width:200px">
+          <label for="scanTarget">Target Host / IP</label>
+          <input id="scanTarget" value="127.0.0.1" />
+        </div>
+        <div style="flex:1; min-width:220px">
+          <label for="scanPorts">Ports (comma or range)</label>
+          <input id="scanPorts" value="21,22,80,135,443,445,3306,3389,8080" />
+        </div>
+        <button class="primary" onclick="runPortScan()">Run Scan</button>
+      </div>
+      <div id="scanResult"></div>
+    </section>
+
+    <!-- FIM -->
+    <section id="tab-fim" class="card hidden">
+      <h2>File Integrity Monitor (SHA-256)</h2>
+      <label for="fimDir">Directory Path to Monitor</label>
+      <input id="fimDir" value="." />
+      <div class="row">
+        <button class="secondary" onclick="runFim('init')">Initialize Baseline</button>
+        <button class="primary" onclick="runFim('check')">Check Integrity</button>
+      </div>
+      <div id="fimResult"></div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    async function loadSampleLog() {
+      const res = await fetch('/api/sample-log');
+      const data = await res.json();
+      document.getElementById('logInput').value = data.log;
+    }
+
+    async function runLogAnalysis() {
+      const res = await fetch('/api/analyze-log', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          log: document.getElementById('logInput').value,
+          threshold: Number(document.getElementById('threshold').value)
+        })
+      });
+      const d = await res.json();
+      const rows = d.suspicious_ips.map(ip =>
+        `<tr><td><span class="badge ${ip.severity}">${ip.severity}</span></td><td><code>${ip.ip}</code></td><td>${ip.failed_attempts}</td><td>${ip.successful_logins}</td></tr>`
+      ).join('') || '<tr><td colspan="4" class="muted">No IPs exceeded the threshold.</td></tr>';
+      document.getElementById('logResult').innerHTML = `
+        <div class="kpis">
+          <div class="kpi"><div class="muted">Failed Logins</div><div class="num">${d.total_failed}</div></div>
+          <div class="kpi"><div class="muted">Accepted Logins</div><div class="num">${d.total_accepted}</div></div>
+          <div class="kpi"><div class="muted">Unique Attacking IPs</div><div class="num">${d.unique_ips}</div></div>
+          <div class="kpi"><div class="muted">Suspicious Alerts</div><div class="num">${d.suspicious_ips.length}</div></div>
+        </div>
+        <table><thead><tr><th>Severity</th><th>IP Address</th><th>Failed</th><th>Accepted</th></tr></thead><tbody>${rows}</tbody></table>
+      `;
+    }
+
+    async function generatePassword() {
+      const res = await fetch('/api/generate-password');
+      const d = await res.json();
+      document.getElementById('pwdInput').value = d.password;
+      runPasswordAudit();
+    }
+
+    async function runPasswordAudit() {
+      const res = await fetch('/api/audit', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ password: document.getElementById('pwdInput').value })
+      });
+      const d = await res.json();
+      const pct = Math.round((d.score / 7) * 100);
+      const color = d.rating === 'Weak' ? '#ef4444' : d.rating === 'Moderate' ? '#f59e0b' : '#10b981';
+      document.getElementById('pwdResult').innerHTML = `
+        <div style="margin-top:16px">
+          <span class="badge ${d.rating.split(' ')[0]}">${d.rating} (${d.score}/7)</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
+          <div class="kpis">
+            <div class="kpi"><div class="muted">Length</div><div class="num">${d.length}</div></div>
+            <div class="kpi"><div class="muted">Entropy</div><div class="num">${d.entropy_bits} bits</div></div>
+            <div class="kpi"><div class="muted">Est. Crack Time</div><div class="num" style="font-size:1rem">${d.crack_time}</div></div>
+          </div>
+          <ul>${d.feedback.map(f => `<li>${f}</li>`).join('')}</ul>
+        </div>
+      `;
+    }
+
+    async function runPortScan() {
+      document.getElementById('scanResult').innerHTML = '<p class="muted">Scanning...</p>';
+      const res = await fetch('/api/scan', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          target: document.getElementById('scanTarget').value,
+          ports: document.getElementById('scanPorts').value
+        })
+      });
+      const d = await res.json();
+      const rows = (d.open_ports || []).map(p =>
+        `<tr><td><code>${p.port}/tcp</code></td><td>${p.service}</td><td>${p.risky ? '<span class="badge RISKY">RISKY</span>' : '<span class="badge OK">OK</span>'}</td></tr>`
+      ).join('') || '<tr><td colspan="3" class="muted">No open ports detected in range.</td></tr>';
+      document.getElementById('scanResult').innerHTML = `
+        <table><thead><tr><th>Port</th><th>Service</th><th>Risk</th></tr></thead><tbody>${rows}</tbody></table>
+      `;
+    }
+
+    async function runFim(action) {
+      const res = await fetch('/api/fim', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ action, directory: document.getElementById('fimDir').value })
+      });
+      const d = await res.json();
+      if (d.error) {
+        document.getElementById('fimResult').innerHTML = `<p style="color:#fca5a5">${d.error}</p>`;
+        return;
+      }
+      if (action === 'init') {
+        document.getElementById('fimResult').innerHTML = `<p style="color:#6ee7b7">Baseline initialized with ${d.files_indexed} file(s).</p>`;
+        return;
+      }
+      const total = d.added.length + d.modified.length + d.deleted.length;
+      if (total === 0) {
+        document.getElementById('fimResult').innerHTML = '<p style="color:#6ee7b7">OK: No file integrity changes detected.</p>';
+        return;
+      }
+      const items = [
+        ...d.added.map(f => `<tr><td><span class="badge MEDIUM">ADDED</span></td><td><code>${f}</code></td></tr>`),
+        ...d.modified.map(f => `<tr><td><span class="badge HIGH">MODIFIED</span></td><td><code>${f}</code></td></tr>`),
+        ...d.deleted.map(f => `<tr><td><span class="badge HIGH">DELETED</span></td><td><code>${f}</code></td></tr>`),
+      ].join('');
+      document.getElementById('fimResult').innerHTML = `<table><thead><tr><th>Event</th><th>File</th></tr></thead><tbody>${items}</tbody></table>`;
+    }
+  </script>
+</body>
+</html>
