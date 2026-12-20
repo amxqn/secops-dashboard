@@ -1,5 +1,7 @@
 # SecOps Center
 
+![SecOps Center Dashboard](screenshot.png)
+
 A dark-mode web dashboard that combines four cybersecurity tools into one interface:
 
 1. **Log Analyzer** — Paste SSH/auth logs to detect brute-force attempts, flag suspicious IPs, and export JSON reports.
