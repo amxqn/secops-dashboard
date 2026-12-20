@@ -1,17 +1,16 @@
-# SecOps Command Center
+# SecOps Center
 
-A unified, zero-dependency **Cybersecurity Operations Web Dashboard** built with Python's standard library (`http.server`) and a sleek dark-mode HTML/CSS/JS interface.
+A dark-mode web dashboard that combines four cybersecurity tools into one interface:
 
-Brings all 4 of my core security tools into one live browser dashboard:
-1. **SSH / Auth Log Threat Analyzer** — Paste logs or load a sample attack log to visualize `HIGH`/`MEDIUM` brute-force alerts and attacking IPs.
-2. **Password Strength Auditor** — Real-time strength bar, entropy calculation, crack-time estimate, and secure password generator.
-3. **Port Scanner** — Scan authorized hosts (default `127.0.0.1`) directly from the UI and highlight risky ports (`FTP`, `Telnet`, `SMB`, `RDP`).
-4. **File Integrity Monitor (FIM)** — Initialize a SHA-256 baseline and detect `ADDED`, `MODIFIED`, and `DELETED` files live.
+1. **Log Analyzer** — Paste SSH/auth logs to detect brute-force attempts, flag suspicious IPs, and export JSON reports.
+2. **Password Auditor** — Check password entropy, weak patterns, and crack time estimates, or generate strong passwords and passphrases.
+3. **Port Scanner** — Scan authorized hosts and highlight commonly exposed services (`FTP`, `Telnet`, `SMB`, `RDP`).
+4. **File Integrity Monitor** — Create a SHA-256 baseline for a folder and check for added, modified, or deleted files.
 
-## Quick Start
+## Running
 
 ```bash
 python app.py
 ```
 
-Then open **`http://127.0.0.1:8000`** in your browser!
+Open `http://127.0.0.1:8000` in your browser.
