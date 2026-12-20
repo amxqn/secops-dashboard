@@ -179,21 +179,21 @@
 <body>
   <aside>
     <div class="brand">
-      <div class="brand-icon">🛡️</div>
+      <div class="brand-icon" style="font-weight:800;font-size:0.9rem;color:#04101d;font-family:var(--mono)">SO</div>
       <div>
         <h1>SecOps Center</h1>
-        <small>amxqn · v2.0</small>
+        <small>amxqn · local toolkit</small>
       </div>
     </div>
-    <button class="nav-btn active" data-view="overview">📊 Overview</button>
-    <button class="nav-btn" data-view="logs">🔥 Log Threat Analyzer</button>
-    <button class="nav-btn" data-view="password">🔐 Password Auditor</button>
-    <button class="nav-btn" data-view="scanner">📡 Port Scanner</button>
-    <button class="nav-btn" data-view="fim">🧬 File Integrity (FIM)</button>
+    <button class="nav-btn active" data-view="overview">Overview</button>
+    <button class="nav-btn" data-view="logs">Log Analyzer</button>
+    <button class="nav-btn" data-view="password">Password Auditor</button>
+    <button class="nav-btn" data-view="scanner">Port Scanner</button>
+    <button class="nav-btn" data-view="fim">File Integrity</button>
     <div class="sidebar-foot">
-      <div class="status-pill"><span class="dot"></span> ENGINE ONLINE</div>
-      <div>Localhost · Zero dependencies</div>
-      <div><a href="https://github.com/amxqn" target="_blank" style="color:var(--accent);text-decoration:none">github.com/amxqn ↗</a></div>
+      <div class="status-pill"><span class="dot"></span> Running locally</div>
+      <div>Python stdlib · No dependencies</div>
+      <div><a href="https://github.com/amxqn" target="_blank" style="color:var(--accent);text-decoration:none">github.com/amxqn</a></div>
     </div>
   </aside>
 
@@ -215,20 +215,20 @@
       </div>
       <div class="grid-2" style="margin-bottom:18px">
         <div class="tool-tile" onclick="switchView('logs')">
-          <h4>🔥 SSH / Auth Log Threat Analyzer</h4>
-          <p>Detect brute-force spikes, highlight compromised IPs with HIGH severity, and export JSON incident reports.</p>
+          <h4>SSH / Auth Log Analyzer</h4>
+          <p>Spot repeated failed logins, flag IPs that later get in, and save a JSON report.</p>
         </div>
         <div class="tool-tile" onclick="switchView('password')">
-          <h4>🔐 Password Strength Auditor</h4>
-          <p>Measure entropy, spot weak patterns, estimate offline crack time, and generate cryptographically secure passwords.</p>
+          <h4>Password Strength Auditor</h4>
+          <p>Check entropy, common patterns, and estimated crack time. Generate strong passwords or passphrases.</p>
         </div>
         <div class="tool-tile" onclick="switchView('scanner')">
-          <h4>📡 Multi-Threaded Port Scanner</h4>
-          <p>Scan authorized targets, identify services, and flag high-risk ports (FTP, Telnet, SMB, RDP).</p>
+          <h4>Port Scanner</h4>
+          <p>Scan authorized hosts and highlight commonly exposed services like FTP, Telnet, SMB, and RDP.</p>
         </div>
         <div class="tool-tile" onclick="switchView('fim')">
-          <h4>🧬 File Integrity Monitor (FIM)</h4>
-          <p>Build SHA-256 directory baselines and catch unauthorized added, modified, or deleted files.</p>
+          <h4>File Integrity Monitor</h4>
+          <p>Save a SHA-256 baseline of a folder and check later for added, changed, or deleted files.</p>
         </div>
       </div>
       <div class="card">
