@@ -6,65 +6,59 @@
   <title>SecOps Command Center — amxqn</title>
   <style>
     :root {
-      --bg: #070b14;
-      --bg-elev: #0d1322;
-      --panel: rgba(17, 24, 40, 0.85);
-      --panel-solid: #111828;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(56, 189, 248, 0.35);
-      --text: #e8eef8;
-      --muted: #8ea3c1;
-      --accent: #38bdf8;
-      --accent-2: #6366f1;
-      --danger: #ef4444;
-      --warn: #f59e0b;
-      --ok: #10b981;
+      --bg: #050505;
+      --bg-elev: #0c0c0c;
+      --panel: #111111;
+      --panel-solid: #111111;
+      --border: #2a1212;
+      --border-strong: #8b0000;
+      --text: #f3f3f3;
+      --muted: #9a8f8f;
+      --accent: #b91c1c;
+      --accent-2: #7f1d1d;
+      --danger: #dc2626;
+      --warn: #b45309;
+      --ok: #15803d;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); }
     body {
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 40%),
-        radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.08), transparent 40%),
-        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background: #050505;
       display: flex; min-height: 100vh;
     }
 
     /* Sidebar */
     aside {
       width: 248px; flex-shrink: 0;
-      background: rgba(10, 15, 28, 0.92);
+      background: #0a0a0a;
       border-right: 1px solid var(--border);
       padding: 22px 16px; display: flex; flex-direction: column; gap: 6px;
-      position: sticky; top: 0; height: 100vh; backdrop-filter: blur(12px);
+      position: sticky; top: 0; height: 100vh;
     }
     .brand {
       display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px;
       border-bottom: 1px solid var(--border); margin-bottom: 10px;
     }
     .brand-icon {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid; place-items: center; font-size: 1.1rem;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+      width: 34px; height: 34px; border-radius: 8px;
+      background: #8b0000;
+      display: grid; place-items: center; font-size: 0.9rem;
     }
     .brand h1 { margin: 0; font-size: 0.98rem; letter-spacing: 0.2px; }
     .brand small { color: var(--muted); font-size: 0.72rem; }
     .nav-btn {
       display: flex; align-items: center; gap: 10px; width: 100%;
       background: transparent; color: var(--muted); border: 1px solid transparent;
-      padding: 10px 12px; border-radius: 10px; cursor: pointer; font-weight: 600;
-      font-size: 0.88rem; text-align: left; transition: all 0.15s ease;
+      padding: 10px 12px; border-radius: 8px; cursor: pointer; font-weight: 600;
+      font-size: 0.88rem; text-align: left; transition: background 0.15s ease, color 0.15s ease;
     }
-    .nav-btn:hover { color: var(--text); background: rgba(148, 163, 184, 0.06); }
+    .nav-btn:hover { color: var(--text); background: #161010; }
     .nav-btn.active {
       color: #fff;
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.06));
-      border-color: var(--border-strong);
+      background: #7f1d1d;
+      border-color: #991b1b;
     }
     .sidebar-foot {
       margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);
@@ -72,11 +66,11 @@
     }
     .status-pill {
       display: inline-flex; align-items: center; gap: 7px;
-      background: rgba(16, 185, 129, 0.12); color: #6ee7b7;
-      padding: 5px 10px; border-radius: 999px; font-weight: 700; font-size: 0.72rem;
+      background: #1f0a0a; color: #f87171; border: 1px solid #4c1111;
+      padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 0.72rem;
       width: fit-content;
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #dc2626; }
 
     /* Main */
     main { flex: 1; padding: 28px 34px 48px; max-width: 1180px; width: 100%; margin: 0 auto; }
@@ -124,11 +118,11 @@
     textarea { min-height: 170px; resize: vertical; line-height: 1.45; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin-top: 14px; }
     button.primary {
-      background: linear-gradient(135deg, var(--accent), #0ea5e9);
-      color: #04101d; border: none; border-radius: 10px;
+      background: #8b0000;
+      color: #ffffff; border: 1px solid #a31212; border-radius: 8px;
       padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 0.86rem;
     }
-    button.primary:hover { filter: brightness(1.08); }
+    button.primary:hover { background: #a31212; }
     button.secondary {
       background: rgba(148, 163, 184, 0.08); color: var(--text);
       border: 1px solid var(--border); border-radius: 10px;
@@ -157,7 +151,7 @@
     .user-bar { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 0.85rem; }
     .user-bar .uname { width: 90px; font-family: var(--mono); color: var(--text); }
     .user-bar .track { flex: 1; height: 8px; background: #080d18; border-radius: 999px; overflow: hidden; }
-    .user-bar .fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; }
+    .user-bar .fill { height: 100%; background: #8b0000; border-radius: 999px; }
     .feed-item {
       display: flex; justify-content: space-between; align-items: center;
       padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.84rem;
@@ -179,7 +173,7 @@
 <body>
   <aside>
     <div class="brand">
-      <div class="brand-icon" style="font-weight:800;font-size:0.9rem;color:#04101d;font-family:var(--mono)">SO</div>
+      <div class="brand-icon" style="font-weight:800;font-size:0.9rem;color:#ffffff;font-family:var(--mono)">SO</div>
       <div>
         <h1>SecOps Center</h1>
         <small>amxqn · local toolkit</small>
